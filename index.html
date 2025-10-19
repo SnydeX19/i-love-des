@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>I love you, Des 💞</title>
+
+  <!-- Google font (optional) -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --bg:#fff0f6;
+      --primary:#ff5c9e;
+      --accent:#ff77b6;
+      --soft:#ffd9ef;
+      --glass: rgba(255,255,255,0.6);
+      --card-shadow: 0 8px 30px rgba(255,84,142,0.12);
+    }
+
+    /* Reset & base */
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: 'Poppins', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: radial-gradient(circle at 10% 10%, #fff6fb 0%, var(--bg) 40%, #fff 100%);
+      color:#333;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+    }
+
+    /* Container card */
+    .card{
+      width:100%;
+      max-width:720px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.75), rgba(255,255,255,0.9));
+      border-radius:20px;
+      padding:28px;
+      text-align:center;
+      box-shadow: var(--card-shadow);
+      position:relative;
+      overflow:visible;
+    }
+
+    /* headline */
+    .title{
+      font-size:clamp(28px,5vw,44px);
+      font-weight:800;
+      margin:6px 0 10px 0;
+      letter-spacing:-0.02em;
+      color: #ff2f7a;
+      text-shadow: 0 6px 18px rgba(255,78,140,0.15);
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:12px;
+    }
+
+    .title .heart-inline{
+      font-size:0.9em;
+      transform:translateY(2px);
+      filter:drop-shadow(0 6px 12px rgba(255,100,150,0.12));
+      animation: tinyBeat 1000ms infinite;
+    }
+
+    @keyframes tinyBeat{
+      0%{ transform: scale(1) translateY(0); }
+      50%{ transform: scale(1.12) translateY(-2px); }
+      100%{ transform: scale(1) translateY(0); }
+    }
+
+    .message{
+      margin:0 auto 18px auto;
+      color:#7a405a;
+      font-weight:600;
+      font-size:clamp(14px,3vw,18px);
+      opacity:0.95;
+    }
+
+    /* button */
+    .btn{
+      display:inline-grid;
+      place-items:center;
+      gap:8px;
+      padding:10px 18px;
+      border-radius:999px;
+      background: linear-gradient(180deg,var(--primary),var(--accent));
+      color:white;
+      font-weight:700;
+      border:0;
+      cursor:pointer;
+      font-size:16px;
+      box-shadow: 0 6px 18px rgba(255,92,158,0.18);
+      transform:translateZ(0);
+      transition: transform .14s ease, box-shadow .14s ease;
+    }
+    .btn:active{ transform:translateY(2px) scale(.99); box-shadow: 0 4px 12px rgba(255,92,158,0.12); }
+    .btn:focus{ outline:3px solid rgba(255,92,158,0.14); }
+
+    /* decorative area */
+    .stage{
+      height:280px;
+      margin-top:22px;
+      position:relative;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      pointer-events:none; /* allow clicks through except on hearts */
+    }
+
+    /* initial floating background hearts (decorative) */
+    .bg-heart{
+      position:absolute;
+      font-size:28px;
+      opacity:0.14;
+      transform-origin:center;
+      filter: blur(.4px);
+      animation: floatUp var(--dur,6s) linear infinite, wobble 3.5s ease-in-out infinite;
+    }
+
+    @keyframes floatUp {
+      0%{ transform: translateY(10vh) translateX(0) scale(.9); opacity:0; }
+      10%{ opacity:1; }
+      100%{ transform: translateY(-30vh) translateX(var(--x,0px)) scale(1.05); opacity:0; }
+    }
+    @keyframes wobble{
+      0%{ transform: translateY(0) rotate(-6deg); }
+      50%{ transform: translateY(4px) rotate(6deg); }
+      100%{ transform: translateY(0) rotate(-6deg); }
+    }
+
+    /* hearts spawned by clicks */
+    .live-heart{
+      position:absolute;
+      pointer-events:auto;
+      user-select:none;
+      will-change: transform, opacity;
+      font-size:22px;
+      animation: rise 1400ms forwards ease-out, pop 300ms ease-in;
+      transform-origin:center;
+      opacity:0.98;
+    }
+
+    @keyframes pop {
+      0%{ transform: scale(0.88); opacity:0.95; }
+      100%{ transform: scale(1); opacity:0.98; }
+    }
+
+    @keyframes rise{
+      0%{ transform: translateY(0) scale(1); opacity:1; }
+      30%{ transform: translateY(-26px) scale(1.06); opacity:1; }
+      100%{ transform: translateY(-140px) scale(.9); opacity:0; }
+    }
+
+    /* small screen tweaks */
+    @media (max-width:420px){
+      .card{ padding:20px; border-radius:18px; }
+      .stage{ height:220px; }
+      .bg-heart{ font-size:18px; opacity:0.14; }
+      .title{ font-size:28px; }
+    }
+
+    /* subtle falling confetti-like dots */
+    .dot{
+      position:absolute;
+      width:8px;
+      height:8px;
+      border-radius:50%;
+      background:var(--soft);
+      opacity:0.7;
+      transform: translateY(0);
+      animation: dotRise 10s linear infinite;
+    }
+    @keyframes dotRise{
+      0%{ transform: translateY(12vh) scale(.9); opacity:0; }
+      10%{ opacity:1; }
+      100%{ transform: translateY(-40vh) scale(1.1); opacity:0; }
+    }
+
+    /* footer small note */
+    .small{
+      margin-top:18px;
+      font-size:12px;
+      color:#a95b79;
+      opacity:0.9;
+    }
+  </style>
+</head>
+<body>
+  <main class="card" aria-labelledby="title">
+    <h1 id="title" class="title">
+      <span>I love you, Des</span>
+      <span class="heart-inline" aria-hidden="true">💗</span>
+    </h1>
+
+    <p class="message">You make my heart smile 💕</p>
+
+    <div>
+      <button id="loveBtn" class="btn" aria-pressed="false" aria-label="Make more hearts">
+        Click me — spread hearts
+      </button>
+    </div>
+
+    <div class="stage" id="stage" aria-hidden="false" title="Hearts zone">
+      <!-- decorative background hearts (created by JS) -->
+    </div>
+
+    <p class="small">Tap the button (or anywhere on the card) to make more hearts appear ✨</p>
+  </main>
+
+  <script>
+    // Elements
+    const stage = document.getElementById('stage');
+    const btn = document.getElementById('loveBtn');
+    const card = document.querySelector('.card');
+
+    // Utility: random int
+    function rnd(min, max){ return Math.floor(Math.random()*(max-min+1)) + min; }
+
+    // Colors to use
+    const heartColors = ['#ff5c9e','#ff77b6','#ff3b86','#ff9acb','#ff2f7a'];
+
+    // Create a decorative background heart at random positions
+    function makeBgHearts(count = 8){
+      for(let i=0;i<count;i++){
+        const h = document.createElement('div');
+        h.className = 'bg-heart';
+        h.textContent = '💖';
+        const left = Math.random()*100;
+        const size = rnd(16,36);
+        const dur = (Math.random()*6 + 5).toFixed(2)+'s';
+        h.style.left = left + '%';
+        h.style.top = (60 + Math.random()*30) + '%';
+        h.style.fontSize = size + 'px';
+        h.style.setProperty('--dur', dur);
+        h.style.setProperty('--x', (rnd(-20,20))+'px');
+        h.style.opacity = (Math.random()*0.12 + 0.06).toFixed(2);
+        stage.appendChild(h);
+      }
+    }
+
+    // Create soft dots for depth
+    function makeDots(count = 6){
+      for(let i=0;i<count;i++){
+        const d = document.createElement('div');
+        d.className = 'dot';
+        d.style.left = Math.random()*100 + '%';
+        d.style.top = (60 + Math.random()*30) + '%';
+        d.style.animationDuration = (8 + Math.random()*6).toFixed(2) + 's';
+        stage.appendChild(d);
+      }
+    }
+
+    // Create single live heart (for clicks)
+    function spawnHeart(xPct = 50, yPct = 50){
+      const h = document.createElement('div');
+      h.className = 'live-heart';
+      h.textContent = ['💗','💖','❤️'][Math.floor(Math.random()*3)];
+      const color = heartColors[Math.floor(Math.random()*heartColors.length)];
+      const size = rnd(18,36);
+      h.style.fontSize = size + 'px';
+      h.style.left = `calc(${xPct}% - ${size/2}px)`;
+      h.style.top = `calc(${yPct}% - ${size/2}px)`;
+      h.style.color = color;
+      // small horizontal drift via transform on creation
+      const driftX = rnd(-40,40);
+      h.style.transform = `translateX(${driftX}px)`;
+      stage.appendChild(h);
+
+      // remove after animation
+      setTimeout(()=> {
+        if(h && h.parentNode) h.parentNode.removeChild(h);
+      }, 1600);
+    }
+
+    // Spawn many hearts around center (burst)
+    function heartBurst(centerX = 50, centerY = 50, count = 12){
+      for(let i=0;i<count;i++){
+        // random offset so hearts spread
+        const offsetX = (Math.random()*18 - 9);
+        const offsetY = (Math.random()*8 - 4);
+        spawnHeart(centerX + offsetX, centerY + offsetY);
+      }
+    }
+
+    // Event handlers
+    btn.addEventListener('click', (e)=>{
+      e.stopPropagation();
+      btn.setAttribute('aria-pressed','true');
+      // burst from button area
+      const rect = stage.getBoundingClientRect();
+      // compute button center relative to stage
+      const bRect = btn.getBoundingClientRect();
+      const centerX = ((bRect.left + bRect.width/2) - rect.left)/rect.width*100;
+      const centerY = ((bRect.top + bRect.height/2) - rect.top)/rect.height*100;
+      heartBurst(centerX, centerY, 14);
+      // small ripple of decorative hearts too
+      createTinyTrail(centerX, centerY, 6);
+      setTimeout(()=> btn.setAttribute('aria-pressed','false'), 350);
+    });
+
+    // Click anywhere on card to spawn a small heart
+    card.addEventListener('click', (e)=>{
+      // ignore clicks directly on button (already handled)
+      if(e.target === btn) return;
+      const rect = stage.getBoundingClientRect();
+      const x = ((e.clientX - rect.left)/rect.width)*100;
+      const y = ((e.clientY - rect.top)/rect.height)*100;
+      spawnHeart(x, y);
+    });
+
+    // Create small trailing hearts for a burst
+    function createTinyTrail(cx, cy, n=6){
+      for(let i=0;i<n;i++){
+        setTimeout(()=> {
+          spawnHeart(cx + (Math.random()*12-6), cy + (Math.random()*6-3));
+        }, i*60);
+      }
+    }
+
+    // Setup
+    makeBgHearts(9);
+    makeDots(7);
+
+    // small gentle automatic bursts to keep it alive (every 6-12s)
+    setInterval(()=>{
+      const cx = rnd(40,60);
+      const cy = rnd(40,70);
+      heartBurst(cx, cy, rnd(6,12));
+    }, rnd(6000,12000));
+
+    // Accessibility: keyboard support (space or enter on button)
+    btn.addEventListener('keydown', (ev)=>{
+      if(ev.key === 'Enter' || ev.key === ' '){
+        ev.preventDefault();
+        btn.click();
+      }
+    });
+  </script>
+</body>
+</html>
